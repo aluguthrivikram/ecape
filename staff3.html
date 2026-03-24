@@ -1,0 +1,26 @@
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "yaate-68ab3.firebaseapp.com",
+  projectId: "yaate-68ab3",
+  storageBucket: "yaate-68ab3.firebasestorage.app",
+  messagingSenderId: "242260193344",
+  appId: "1:242260193344:web:b0344a29825d7e85192fa5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// 🔥 FIXED LOGOUT
+window.logout = function(){
+  signOut(auth).then(() => {
+    localStorage.clear(); // clear saved role/session
+    window.location.href = "index.html"; // redirect to login
+  }).catch((error) => {
+    alert("Logout Error ❌ " + error.message);
+  });
+}
+</script>
